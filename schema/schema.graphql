@@ -1,0 +1,138 @@
+schema {
+  query: Query
+  mutation: Mutation
+}
+
+scalar DateTime
+scalar Decimal
+
+type Query {
+  viewer: User
+  user(id: ID!): User
+  order(id: ID!): Order
+  orders(status: OrderStatus, first: Int = 20, after: String): OrderConnection!
+}
+
+type Mutation {
+  updateUserEmail(input: UpdateUserEmailInput!): User!
+  updateUserHandle(input: UpdateUserHandleInput!): User!
+  createOrder(input: CreateOrderInput!): Order!
+  cancelOrder(input: CancelOrderInput!): Order!
+}
+
+type User {
+  id: ID!
+  email: String!
+  handle: String!
+  profile: UserProfile!
+  defaultShippingAddress: Address
+  orders(first: Int = 20, after: String): OrderConnection!
+  createdAt: DateTime!
+  updatedAt: DateTime!
+}
+
+type UserProfile {
+  displayName: String!
+  avatarUrl: String
+  phoneNumber: String
+}
+
+type Address {
+  line1: String!
+  line2: String
+  city: String!
+  region: String!
+  postalCode: String!
+  countryCode: String!
+}
+
+type Order {
+  id: ID!
+  orderNumber: String!
+  customer: User!
+  items: [OrderItem!]!
+  orderStatus: OrderStatus!
+  subtotalMoney: Money!
+  shippingMoney: Money!
+  taxMoney: Money!
+  totalMoney: Money!
+  appliedDiscounts: [Discount!]!
+  shippingAddress: Address!
+  createdAt: DateTime!
+  updatedAt: DateTime!
+}
+
+type OrderConnection {
+  nodes: [Order!]!
+  totalCount: Int!
+  pageInfo: PageInfo!
+}
+
+type OrderItem {
+  id: ID!
+  sku: String!
+  productName: String!
+  quantity: Int!
+  unitPrice: Money!
+  lineTotal: Money!
+}
+
+type Discount {
+  code: String!
+  amount: Money!
+  description: String
+}
+
+type Money {
+  amount: Decimal!
+  currencyCode: String!
+}
+
+type PageInfo {
+  hasNextPage: Boolean!
+  endCursor: String
+}
+
+enum OrderStatus {
+  PENDING
+  PAID
+  FULFILLED
+  SHIPPED
+  CANCELLED
+  REFUNDED
+}
+
+input UpdateUserEmailInput {
+  userId: ID!
+  email: String!
+}
+
+input UpdateUserHandleInput {
+  userId: ID!
+  handle: String!
+}
+
+input CreateOrderInput {
+  userId: ID!
+  items: [OrderItemInput!]!
+  shippingAddress: AddressInput!
+}
+
+input CancelOrderInput {
+  orderId: ID!
+  reason: String!
+}
+
+input OrderItemInput {
+  sku: String!
+  quantity: Int!
+}
+
+input AddressInput {
+  line1: String!
+  line2: String
+  city: String!
+  region: String!
+  postalCode: String!
+  countryCode: String!
+}
