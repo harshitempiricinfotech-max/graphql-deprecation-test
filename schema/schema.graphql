@@ -23,6 +23,7 @@ type Mutation {
 type User {
   id: ID!
   email: String!
+  oldEmail: String @deprecated(reason: "use email instead")
   handle: String!
   profile: UserProfile!
   defaultShippingAddress: Address
@@ -52,11 +53,14 @@ type Order {
   customer: User!
   items: [OrderItem!]!
   orderStatus: OrderStatus!
+  legacyStatus: String @deprecated(reason: "use orderStatus instead")
   subtotalMoney: Money!
   shippingMoney: Money!
   taxMoney: Money!
   totalMoney: Money!
+  totalCents: Int @deprecated(reason: "use totalMoney instead")
   appliedDiscounts: [Discount!]!
+  inactiveCoupon: String @deprecated(reason: "use appliedDiscounts instead")
   shippingAddress: Address!
   createdAt: DateTime!
   updatedAt: DateTime!
