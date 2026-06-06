@@ -25,6 +25,7 @@ type User {
   email: String!
   oldEmail: String @deprecated(reason: "use email instead")
   handle: String!
+  username: String @deprecated(reason: "use handle instead")
   profile: UserProfile!
   defaultShippingAddress: Address
   orders(first: Int = 20, after: String): OrderConnection!
@@ -60,6 +61,7 @@ type Order {
   totalMoney: Money!
   totalCents: Int @deprecated(reason: "use totalMoney instead")
   appliedDiscounts: [Discount!]!
+  couponCode: String @deprecated(reason: "use appliedDiscounts instead")
   inactiveCoupon: String @deprecated(reason: "use appliedDiscounts instead")
   shippingAddress: Address!
   createdAt: DateTime!
