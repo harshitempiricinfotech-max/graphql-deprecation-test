@@ -65,6 +65,7 @@ type Order {
   inactiveCoupon: String @deprecated(reason: "use appliedDiscounts instead")
   shippingAddress: Address!
   createdAt: DateTime!
+  placedAt: DateTime @deprecated(reason: "use createdAt instead")
   updatedAt: DateTime!
 }
 
